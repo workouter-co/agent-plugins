@@ -39,7 +39,9 @@ independent, so call them together):
 - If either returns `subscription_required`, stop. Every Workouter tool call
   requires Pro. Relay the message and `upgrade_url`, then stop and wait for
   the user. Don't retry.
-- If `remaining` is 0, say the weekly limit is reached and stop.
+- If `remaining` is 0, no new workout can be sent to the watch until
+  `resets_at`. Say so and stop, unless the workout is for a training plan,
+  where it is saved with `save_only: true` and sent ahead of its date.
 - If `can_auto_push` is false, tell the user up front that they'll get a
   link to open on their phone instead of an automatic push to the watch.
 - If `list_devices` shows more than one device and none has `is_preferred`
@@ -164,8 +166,8 @@ workouts.
 
 Always show the user a short outline first (blocks, reps, goals, zones) and
 wait for their yes before calling `create_workout`, even if the request
-already says "send it". Saving counts toward the weekly limit and sends the
-workout to their watch, and nothing here can delete it. Skip the outline
+already says "send it". Creating it sends the workout to their watch, which
+uses one of the weekly slots, and nothing here can delete it. Skip the outline
 only for a workout the user has already approved in this conversation, such
 as a batch agreed in a training plan. Then call `create_workout` with the workout object as the arguments. Don't wrap it in
 another object. Worked examples (a steady run, intervals, a pace target, gym
@@ -192,7 +194,7 @@ Report the result based on `delivery`:
 Mention the remaining `quota` when it is available.
 
 Once a workout is saved, never call `create_workout` again to retry
-delivery. Each call saves and charges a new workout. Any error that carries
+delivery. Each call saves another copy and sends it, using another slot. Any error that carries
 a `workout_id` (such as `workout_saved`, or any error with
 `retry_safe: false`) refers to an existing workout: inspect it with
 `get_workout` and `get_workout_delivery_status` instead.

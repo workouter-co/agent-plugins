@@ -77,10 +77,11 @@ are missing, run `hermes mcp test workouter`.
 - **Reads:** your saved workouts, training plans, weekly allowance,
   subscription tier, registered watches and delivery status. A created
   workout's response includes your account's email address.
-- **Changes:** creating a workout saves it to your account, uses one workout
-  from your weekly allowance and requests delivery to your Apple Watch;
-  Workouter cannot confirm the watch received it. Other tools create and edit
-  training plans, whose workouts are scheduled for their dates, set your
+- **Changes:** creating a workout saves it to your account and requests
+  delivery to your Apple Watch; Workouter cannot confirm the watch received
+  it. Saving uses none of your weekly allowance: a workout uses one when it is
+  first sent to your watch. Other tools create and edit training plans, whose
+  workouts are sent ahead of their dates and scheduled for them, set your
   preferred watch and email a workout link to your account's own address.
 - **Approvals:** with the server marked `untrusted`, write-capable tool calls
   need your approval. Hermes remembers the choice you make (once, for the
