@@ -11,7 +11,7 @@
     {
       "name": "workouter",
       "source": "./plugins/workouter",
-      "description": "Design structured workouts and send them to your Apple Watch through Workouter.",
+      "description": "Build structured workouts and training plans and send them to your Apple Watch through Workouter.",
       "category": "productivity"
     }
   ]

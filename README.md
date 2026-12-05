@@ -1,7 +1,8 @@
 # Workouter plugin for Claude Code
 
-Design structured workouts in plain English with Claude and send them
-straight to your Apple Watch through [Workouter](https://workouter.co).
+Build structured workouts and training plans with Claude and send them
+straight to your Apple Watch through [Workouter](https://workouter.co):
+intervals, tempo runs, EMOMs, circuits, swim sets and strength sessions.
 
 ## Requirements
 
