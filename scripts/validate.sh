@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Validates the marketplace, the plugin manifest, the MCP server wiring and the
-# skill and command files. Run from anywhere; exits non-zero on failure.
+# Validates the marketplace, the plugin manifest, the MCP server wiring, the
+# skill and command files, and the Hermes package. Run from anywhere; exits non-zero on failure.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -47,6 +47,32 @@ no_garmin_claims() {
   ! grep -rn -i garmin "$PLUGIN/skills" "$PLUGIN/commands" | grep -v -i "coming soon"
 }
 check "Garmin only mentioned as coming soon" no_garmin_claims
+
+# Hermes portable package: configuration only, one remote server, gated.
+HERMES=plugins/hermes
+check "Hermes package is configuration only, one untrusted production server" python3 - "$HERMES" <<'PY'
+import json, os, sys
+root = sys.argv[1]
+assert sorted(os.listdir(root)) == ["LICENSE", "README.md", "mcp.json", "plugin.json"]
+plugin = json.load(open(os.path.join(root, "plugin.json")))
+mcp = json.load(open(os.path.join(root, "mcp.json")))
+assert plugin["name"] == "workouter"
+assert plugin["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+assert mcp["$schema"] == "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+assert mcp["mcpServers"] == {"workouter": {"type": "streamable-http", "url": "https://workouter.co/api/mcp"}}
+assert plugin["extensions"]["com.nousresearch.hermes"]["servers"] == {"workouter": {"trust": "untrusted"}}
+PY
+# Every sentence that names Garmin must be one of the approved wordings.
+check "Hermes package mentions Garmin only as coming soon" python3 - "$HERMES" <<'PY'
+import json, os, re, sys
+root = sys.argv[1]
+texts = [open(os.path.join(root, "README.md")).read(),
+         json.load(open(os.path.join(root, "plugin.json")))["description"]]
+allowed = {"Garmin delivery is coming soon.", "Garmin coming soon."}
+for text in texts:
+    for sentence in re.findall(r"[^.:]*garmin[^.]*\.", " ".join(text.split()), re.I):
+        assert sentence.strip() in allowed, sentence
+PY
 
 # This repository is public. The pattern's brackets keep this line from matching itself.
 no_ticket_refs() {
