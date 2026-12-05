@@ -1,8 +1,8 @@
 {
   "name": "workouter",
   "displayName": "Workouter",
-  "version": "1.0.0",
-  "description": "Design structured workouts in plain English or from your coach's notes and send them to your Apple Watch with Workouter. Build multi-week training plans too.",
+  "version": "1.0.1",
+  "description": "Build structured workouts and training plans with Claude and send them to your Apple Watch: intervals, tempo runs, EMOMs, circuits, swim sets and strength. Garmin coming soon.",
   "author": {
     "name": "Workouter LLC",
     "email": "developers@workouter.co",
@@ -18,6 +18,12 @@
     "fitness",
     "apple-watch",
     "workoutkit",
-    "mcp"
+    "mcp",
+    "training-plan",
+    "running",
+    "interval-training",
+    "hiit",
+    "emom",
+    "strength-training"
   ]
 }

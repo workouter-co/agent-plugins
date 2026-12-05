@@ -5,10 +5,11 @@ description: Build a structured workout and send it to the user's Apple Watch wi
 
 # Build a Workouter workout
 
-The Workouter MCP server (`workouter`) turns a structured workout into an
-Apple WorkoutKit file and delivers it to the user's Apple Watch.
-Garmin delivery is coming soon. Don't offer another device. If the user asks
-for Garmin, say Garmin delivery is coming soon.
+The Workouter MCP server (`workouter`) builds structured workouts (intervals,
+tempo runs, EMOMs, circuits, HIIT, swim sets and strength sessions) and sends
+them to the user's Apple Watch, where they run in Apple's Workout app.
+Garmin delivery is coming soon: if the user asks for Garmin, say so, and
+don't offer another device.
 
 Workouts come from text the user types or pastes. Don't build one from an
 image; ask for the text instead.

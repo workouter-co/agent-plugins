@@ -1,6 +1,6 @@
 # Workouter plugin for Claude
 
-Workouter turns any workout description into a structured workout and sends it to your Apple Watch. Describe a session in plain English or paste your coach's notes, and Claude builds the warmup, intervals, recoveries and cooldown, with time or distance goals and heart-rate, pace or power targets where your watch supports them. This plugin adds two skills and three commands to Claude and connects it to the Workouter service.
+Workouter turns any workout description into a structured workout, and any goal into a multi-week training plan, and sends them to your Apple Watch. Describe a session in plain English or paste your coach's notes, and Claude builds the warmup, intervals, recoveries and cooldown, with time or distance goals and heart-rate, pace or power targets where your watch supports them. This plugin adds two skills and three commands to Claude and connects it to the Workouter service.
 
 This plugin goes alongside the Workouter connector. It uses the same server, so if you have both installed you see one set of tools.
 
