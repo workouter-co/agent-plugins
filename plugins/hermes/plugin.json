@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "workouter",
+  "version": "1.0.0",
+  "description": "Build structured workouts and training plans with your agent and send them to Apple Watch: intervals, tempo runs, EMOMs, circuits, swim sets and strength. Garmin coming soon.",
+  "author": {
+    "name": "Workouter LLC",
+    "email": "developers@workouter.co",
+    "url": "https://workouter.co"
+  },
+  "homepage": "https://workouter.co/docs/mcp",
+  "repository": "https://github.com/workouter-co/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "workout",
+    "fitness",
+    "apple watch",
+    "training plan",
+    "running",
+    "interval training",
+    "hiit",
+    "emom",
+    "strength training"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "workouter": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

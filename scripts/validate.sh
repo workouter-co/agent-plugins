@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Validates the marketplace, the plugin manifest, the MCP server wiring and the
-# skill and command files. Run from anywhere; exits non-zero on failure.
+# Validates the marketplace, the plugin manifest, the MCP server wiring, the
+# skill and command files, and the Hermes package. Run from anywhere; exits non-zero on failure.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -47,6 +47,23 @@ no_garmin_claims() {
   ! grep -rn -i garmin "$PLUGIN/skills" "$PLUGIN/commands" | grep -v -i "coming soon"
 }
 check "Garmin only mentioned as coming soon" no_garmin_claims
+
+# Hermes portable package: configuration only, one remote server, gated.
+HERMES=plugins/hermes
+check "Hermes package is configuration only, one untrusted production server" python3 - "$HERMES" <<'PY'
+import json, os, sys
+root = sys.argv[1]
+assert sorted(os.listdir(root)) == ["LICENSE", "README.md", "mcp.json", "plugin.json"]
+plugin = json.load(open(os.path.join(root, "plugin.json")))
+mcp = json.load(open(os.path.join(root, "mcp.json")))
+assert plugin["name"] == "workouter" and plugin["$schema"].endswith("/1.0.0/plugin.schema.json")
+assert mcp["mcpServers"] == {"workouter": {"type": "streamable-http", "url": "https://workouter.co/api/mcp"}}
+assert plugin["extensions"]["com.nousresearch.hermes"]["servers"] == {"workouter": {"trust": "untrusted"}}
+PY
+no_hermes_garmin_claims() {
+  ! grep -n -i garmin "$HERMES/README.md" "$HERMES/plugin.json" | grep -v -i "coming soon"
+}
+check "Hermes package mentions Garmin only as coming soon" no_hermes_garmin_claims
 
 # This repository is public. The pattern's brackets keep this line from matching itself.
 no_ticket_refs() {
