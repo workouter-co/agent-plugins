@@ -1,12 +1,13 @@
 ---
 name: build-workout
-description: Build a structured workout and send it to the user's Apple Watch with the Workouter MCP tools. Always use this skill before calling create_workout. Use when the user wants to create, plan, or send a run, ride, swim, walk, hike, row, elliptical, strength, HIIT, EMOM, circuit, or interval workout to their watch, or asks for "a workout" they can follow on their wrist. It works from text only, so for a photo or screenshot of a workout, ask the user to type or paste it.
+description: Build a structured workout and send it to the user's Apple Watch with the Workouter MCP tools. Always use this skill before calling create_workout. Use when the user wants to create, plan, or send a run, ride, swim, walk, hike, row, elliptical, strength, HIIT, EMOM, circuit, interval, or guided yoga workout to their watch, or asks for "a workout" they can follow on their wrist. It works from text only, so for a photo or screenshot of a workout, ask the user to type or paste it.
 ---
 
 # Build a Workouter workout
 
 The Workouter MCP server (`workouter`) builds structured workouts (intervals,
-tempo runs, EMOMs, circuits, HIIT, swim sets and strength sessions) and sends
+tempo runs, EMOMs, circuits, HIIT, swim sets, strength sessions and guided
+yoga flows) and sends
 them to the user's Apple Watch, where they run in Apple's Workout app.
 Garmin delivery is coming soon: if the user asks for Garmin, say so, and
 don't offer another device.
@@ -162,6 +163,15 @@ workouts.
   placeholder time step with `displayName: "5 reps @ 185lb"`. Tell the user
   the timer is a placeholder.
 
+### Yoga
+
+- **Guided flow**: a `customWorkout` with `activityType: "yoga"` and one
+  timed step per pose or sequence, in order, each with a short
+  `displayName` ("Downward dog"). Use separate left and right steps for
+  one-sided poses, and fit transitions and rest inside the requested total
+  time.
+- **Timer only** ("30 min yoga"): a `singleGoalWorkout` with a time goal.
+
 ## 4. Confirm, create, report
 
 Always show the user a short outline first (blocks, reps, goals, zones) and
@@ -173,9 +183,11 @@ as a batch agreed in a training plan. Then call `create_workout` with the workou
 another object. Worked examples (a steady run, intervals, a pace target, gym
 sets, a pool swim) are in [references/examples.md](references/examples.md).
 
-Report the result based on `delivery`:
+Report the result based on `delivery`. Also name the account the workout
+was saved to (`saved_to_account`), so the user can spot a sign-in that
+differs from the account on their phone.
 
-- `pushed`: delivery was requested; Watch receipt is unconfirmed. If it is missing, inspect `get_workout_delivery_status` with the same `workout_id` and offer the returned `handoff_url` or QR. Missing or stale observations are unknown. Do not create a duplicate to retry delivery.
+- `pushed`: delivery was requested; Watch receipt is unconfirmed. If it is missing, inspect `get_workout_delivery_status` with the same `workout_id` and offer the returned `handoff_url` or QR. It reports each registered iPhone separately, so report them separately too. Missing or stale observations are unknown. Do not create a duplicate to retry delivery.
 - `handoff`: give the user `handoff_url` to open on their iPhone. It needs
   the Workouter iOS app installed. If the user is on a different device from
   their phone, offer `email_workout_link` with the `workout_id`. It can only

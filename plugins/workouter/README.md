@@ -60,7 +60,7 @@ The plugin contains only skills, commands and a remote MCP server, and all of th
 - Workouter has no reps, sets or load for gym sessions. They appear in each timed step's name.
 - Delivery is requested, not confirmed. Workouter reports what it has observed and never claims a workout is on your watch.
 - Saving a workout uses none of your weekly limit. A workout counts once, when it is first sent to your watch.
-- Claude saves a training plan to Workouter when plan tools are available, and otherwise gives you the schedule in the chat. Planned days are sent to your iPhone ahead of their date, so a day with no registered Apple device is skipped once its date passes. A day can only be changed while it is upcoming.
+- Claude saves a training plan to Workouter when plan tools are available, and otherwise gives you the schedule in the chat. Planned days are sent to your iPhone the day before their date, so a day with no registered Apple device is skipped once its date passes. Claude keeps short plan notes (your goal and constraints) that you can see, so a later conversation can pick the plan up. A day already sent to your watch can still be moved once you confirm removing the original from the watch.
 
 ## Support
 
