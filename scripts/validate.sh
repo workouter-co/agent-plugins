@@ -74,6 +74,37 @@ for text in texts:
         assert sentence.strip() in allowed, sentence
 PY
 
+# Codex portable package: configuration only, one remote OAuth server.
+CODEX=plugins/codex
+check "Codex package is configuration only, one production OAuth server" python3 - "$CODEX" <<'PY'
+import json, os, sys
+root = sys.argv[1]
+assert sorted(os.listdir(root)) == ["LICENSE", "README.md", "SECURITY.md", "assets", "mcp.json", "plugin.json"]
+plugin = json.load(open(os.path.join(root, "plugin.json")))
+mcp = json.load(open(os.path.join(root, "mcp.json")))
+assert plugin["name"] == "workouter"
+assert plugin["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+assert mcp["$schema"] == "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+server = mcp["mcpServers"]["workouter"]
+assert list(mcp["mcpServers"]) == ["workouter"]
+assert server["type"] == "streamable-http" and server["url"] == "https://workouter.co/api/mcp"
+assert server["extensions"]["com.openai"]["auth"]["type"] == "oauth"
+interface = plugin["extensions"]["com.openai"]["interface"]
+for key in ("composerIcon", "logo", "logoDark"):
+    assert os.path.isfile(os.path.join(root, interface[key])), key
+PY
+check "Codex package mentions Garmin only as coming soon" python3 - "$CODEX" <<'PY'
+import json, os, re, sys
+root = sys.argv[1]
+plugin = json.load(open(os.path.join(root, "plugin.json")))
+texts = [open(os.path.join(root, "README.md")).read(), plugin["description"],
+         plugin["extensions"]["com.openai"]["interface"]["longDescription"]]
+allowed = {"Garmin delivery is coming soon.", "Garmin coming soon.", "Garmin support is coming soon."}
+for text in texts:
+    for sentence in re.findall(r"[^.:]*garmin[^.]*\.", " ".join(text.split()), re.I):
+        assert sentence.strip() in allowed, sentence
+PY
+
 # This repository is public. The pattern's brackets keep this line from matching itself.
 no_ticket_refs() {
   ! grep -rqE 'WORK[O]-[0-9]+' --exclude-dir=.git .

@@ -46,6 +46,15 @@ To install only the workout-building skill, without the plugin, use
 clawhub install workouter
 ```
 
+## Hermes and Codex
+
+Portable packages for other agents live beside the Claude Code plugin:
+
+- [`plugins/hermes`](plugins/hermes) for Hermes Agent
+- [`plugins/codex`](plugins/codex) for Codex
+
+Both are configuration only and point at the same hosted MCP server.
+
 ## What you get
 
 | | |
