@@ -39,7 +39,7 @@ for skill in build-workout training-plan; do
     has_frontmatter "$PLUGIN/skills/$skill/SKILL.md" name description
 done
 
-for f in README.md LICENSE assets/icon.png; do
+for f in README.md LICENSE .claude-plugin/icon.png; do
   check "plugin folder has $f" test -f "$PLUGIN/$f"
 done
 

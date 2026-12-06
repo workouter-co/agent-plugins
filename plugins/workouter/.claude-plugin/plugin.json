@@ -1,7 +1,7 @@
 {
   "name": "workouter",
   "displayName": "Workouter",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Build structured workouts and training plans with Claude and send them to your Apple Watch: intervals, tempo runs, EMOMs, circuits, swim sets and strength. Garmin coming soon.",
   "author": {
     "name": "Workouter LLC",
@@ -11,7 +11,9 @@
   "homepage": "https://workouter.co",
   "repository": "https://github.com/workouter-co/agent-plugins",
   "privacyPolicyUrl": "https://workouter.co/privacy",
-  "icon": "assets/icon.png",
+  "termsOfServiceUrl": "https://workouter.co/terms",
+  "supportUrl": "https://workouter.co/contact",
+  "icon": ".claude-plugin/icon.png",
   "license": "MIT",
   "keywords": [
     "workout",
@@ -24,6 +26,9 @@
     "interval-training",
     "hiit",
     "emom",
-    "strength-training"
+    "strength-training",
+    "yoga",
+    "swimming",
+    "cycling"
   ]
 }
