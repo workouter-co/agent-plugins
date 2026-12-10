@@ -1,11 +1,10 @@
 {
   "name": "workouter",
   "displayName": "Workouter",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Build structured workouts and training plans with Claude and send them to your Apple Watch: intervals, tempo runs, EMOMs, circuits, swim sets and strength. Garmin coming soon.",
   "author": {
     "name": "Workouter LLC",
-    "email": "developers@workouter.co",
     "url": "https://workouter.co"
   },
   "homepage": "https://workouter.co",

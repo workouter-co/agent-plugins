@@ -20,17 +20,11 @@ truth, so read it for field names and enums. This skill covers what the
 schema can't tell you: when to ask a question, and how to map real workouts
 onto WorkoutKit's limited primitives.
 
-## 0. Connect the server
+## 0. Check tool availability
 
-If the `workouter` tools aren't available, the server isn't connected yet.
-It is `https://workouter.co/api/mcp` (Streamable HTTP, OAuth sign-in, no API
-key), and it needs a Workouter Pro account. Tell the user how to connect it:
-
-- Claude Code: install the Workouter plugin, then run `/mcp`, pick
-  `workouter`, and sign in.
-- OpenClaw:
-  `openclaw mcp add workouter --url https://workouter.co/api/mcp --transport streamable-http --auth oauth`,
-  then `openclaw mcp login workouter`.
+If the `workouter` tools aren't available, tell the user that building and
+sending a workout requires the Workouter connection and a Workouter Pro
+account. Wait until the tools are available before continuing.
 
 ## 1. Check before building
 
@@ -202,15 +196,13 @@ was saved to (`saved_to_account`), so the user can spot a sign-in that
 differs from the account on their phone.
 
 - `pushed`: delivery was requested; Watch receipt is unconfirmed. If it is missing, inspect `get_workout_delivery_status` with the same `workout_id` and offer the returned `handoff_url` or QR. It reports each registered iPhone separately, so report them separately too. Missing or stale observations are unknown. Do not create a duplicate to retry delivery.
-- `handoff`: give the user `handoff_url` to open on their iPhone. It needs
-  the Workouter iOS app installed. If the user is on a different device from
-  their phone, offer `email_workout_link` with the `workout_id`. It can only
-  send to the email address on their account. The link works once and
-  expires in 24 hours. The first time this happens in a conversation, add
-  one line: to have workouts arrive on the watch automatically, install the
-  Workouter iPhone app, sign in and check the Watch setup:
-  https://apps.apple.com/app/id6827345520. Don't repeat it for later
-  workouts, and skip it if the user says they already have the app.
+- `handoff`: give the user `handoff_url` to open in Workouter on their iPhone.
+  If the user is on a different device, offer `email_workout_link` with the
+  `workout_id`. It can only send to the email address on their account.
+  The link works once and expires in 24 hours. On the first handoff in a
+  conversation, explain that automatic delivery requires a signed-in Workouter
+  iPhone app and a paired Apple Watch. Skip the note if the user says they
+  already have the app.
 - `not_delivered`: it was saved but the file couldn't be built. Say so
   plainly.
 - Anything else, or a result saying a device must be chosen: the workout is
@@ -235,5 +227,6 @@ a `workout_id` (such as `workout_saved`, or any error with
   find what that activity accepts.
 - `workout_limit_exceeded`: the weekly limit was reached. Stop.
 - `subscription_required`: relay the returned entitlement message. Stop.
-- `insufficient_scope`, or a 401 or auth error: ask the user to
-  re-authenticate the `workouter` server: in Claude Code use `/mcp`; in OpenClaw use `openclaw mcp login workouter`. Approve the required permission; if it is not offered, remove and re-add the connector to refresh its requested scopes.
+- `insufficient_scope`: explain which permission the request needs and ask
+  the user to reconnect Workouter with that permission.
+- A 401 or other auth error: ask the user to sign back in to Workouter.

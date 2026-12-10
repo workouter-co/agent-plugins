@@ -8,11 +8,13 @@ intervals, tempo runs, EMOMs, circuits, swim sets and strength sessions.
 
 - A Workouter **Pro** account. The MCP tools require Pro, and eligible accounts get a
   one-month free Pro trial when they connect.
-- The Workouter iOS app with an Apple Watch paired, for automatic delivery.
+- The [Workouter iOS app](https://apps.apple.com/app/id6827345520) with an Apple Watch paired, for automatic delivery.
   If you don't have one, Workouter gives you a link to open on your iPhone.
 - Garmin delivery is coming soon.
 
 ## Install
+
+### Claude Code
 
 ```
 /plugin marketplace add workouter-co/agent-plugins
@@ -21,6 +23,13 @@ intervals, tempo runs, EMOMs, circuits, swim sets and strength sessions.
 
 Then run `/mcp`, pick **workouter**, and sign in. A browser window opens for
 Workouter's OAuth consent. There is no API key to copy.
+
+### Claude chat and Cowork
+
+In Customize > Plugins, add Workouter from the directory or upload a zip of
+the `plugins/workouter` folder. In the plugin's Connectors tab, connect
+Workouter and sign in. Allow workout creation to save and send workouts.
+Permission to email a workout link to yourself is optional.
 
 ## OpenClaw
 
@@ -82,4 +91,5 @@ scripts/validate.sh          # manifest, MCP wiring, skill and command checks
 
 ## Support
 
-For help or to report a problem, email support@workouter.co.
+For help or to report a problem, email support@workouter.co. The
+[Workouter tool reference](https://workouter.co/docs/mcp) describes the available tools.

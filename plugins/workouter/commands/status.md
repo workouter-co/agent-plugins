@@ -13,5 +13,4 @@ lines:
   automatically. If not, `create` returns a link to open on the iPhone.
 
 If either tool returns `subscription_required`, relay its message and
-`upgrade_url`. On an auth error, ask the user to re-authenticate the
-`workouter` server with `/mcp`.
+`upgrade_url`. On an auth error, ask the user to sign back in to Workouter.
