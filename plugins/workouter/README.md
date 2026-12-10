@@ -57,7 +57,7 @@ The plugin contains only skills, commands and a remote MCP server, and all of th
 
 ## Limits to know about
 
-- Workouter has no reps, sets or load for gym sessions. They appear in each timed step's name.
+- Apple Watch doesn't count reps or sets. For straight sets and supersets, Workouter saves each set's exercise, reps and load and shows them in the step's name, with a 60-second placeholder timer that isn't a real set timer. A rep range such as 6-8 is checked with you rather than guessed.
 - Delivery is requested, not confirmed. Workouter reports what it has observed and never claims a workout is on your watch.
 - Saving a workout uses none of your weekly limit. A workout counts once, when it is first sent to your watch.
 - Claude saves a training plan to Workouter when plan tools are available, and otherwise gives you the schedule in the chat. Planned days are sent to your iPhone the day before their date, so a day with no registered Apple device is skipped once its date passes. Claude keeps short plan notes (your goal and constraints) that you can see, so a later conversation can pick the plan up. A day already sent to your watch can still be moved once you confirm removing the original from the watch.

@@ -147,8 +147,10 @@ Drill. If the user didn't name a stroke, leave `displayName` out.
 
 ### Gym and HIIT
 
-WorkoutKit has no reps, sets, rounds, or load. Those details only ever go in
-`displayName` text. Use `highIntensityIntervalTraining` for EMOM, AMRAP, and
+Apple Watch's workout format has no reps, sets, rounds, or load for timed
+moves, so EMOM, AMRAP, and circuits are built from timed steps. Straight sets
+and supersets of a strength exercise are the exception: their steps carry a
+`strengthSet`. Use `highIntensityIntervalTraining` for EMOM, AMRAP, and
 circuits, `functionalStrengthTraining` for free weights and bodyweight,
 `traditionalStrengthTraining` for machines, and `crossTraining` for mixed
 workouts.
@@ -159,9 +161,21 @@ workouts.
   steps, in one block where `iterations` is the round count.
 - **AMRAP**: one time step (or a `singleGoalWorkout`) for the time cap, with
   the full round written out in `displayName`. Don't repeat it as rounds.
-- **Straight sets** ("5x5 back squat @ 185lb"): `iterations: 5` over a 60 s
-  placeholder time step with `displayName: "5 reps @ 185lb"`. Tell the user
-  the timer is a placeholder.
+- **Straight sets and supersets** ("5x5 back squat @ 185lb"): a block whose
+  `iterations` is the set count (the round count for a superset), with one
+  `work` step per exercise and a 60 s placeholder time goal. Each work step
+  carries a `strengthSet`: `exercise` as the user named it (singular,
+  sentence case, "Back squat"), `reps` as the reps in one set, and `load`
+  (`value` and `unit`, kilograms or pounds) only when the user wrote a
+  weight. Leave `displayName` off: Workouter writes the step's name from the
+  set. Add recovery steps only where the user wrote rest. Tell the user the
+  timer is a placeholder.
+- **Rep ranges** ("3 x 6-8"): `reps` is one number, so ask which number the
+  user wants instead of guessing. A rep ladder (10, 8, 6) is not a range.
+- **Exercise names**: `search_exercises` looks an exercise name up in an
+  exercise catalog and returns the matching name and similar ones. Use it
+  when unsure how to name an exercise or when the user asks which names
+  Workouter knows.
 
 ### Yoga
 

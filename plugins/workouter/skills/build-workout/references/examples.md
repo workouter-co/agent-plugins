@@ -90,7 +90,7 @@ Summary: **6 x 800 m at 5K Pace**, outdoor run. Warmup 10 min, then 6 times (800
 
 Request: "Barbell rows 3 x 10 at 40 kg, then overhead press 3 x 8 at 25 kg, 90 seconds rest."
 
-Tell the user the watch shows timed steps, with the exercise, reps and load in each step's name.
+Tell the user the watch shows timed steps (the 60-second time is a placeholder, not a set timer), and Workouter names each step from its set, for example "10x Barbell row @ 40 kg".
 
 Summary: **Back and Shoulders**, indoor strength. Barbell row 3 x 10 at 40 kg, overhead press 3 x 8 at 25 kg, 90 s rest between sets.
 
@@ -105,14 +105,14 @@ Summary: **Back and Shoulders**, indoor strength. Barbell row 3 x 10 at 40 kg, o
     {
       "iterations": 3,
       "steps": [
-        { "purpose": "work", "goal": { "type": "time", "targetDuration": 60, "unit": "seconds" }, "displayName": "Barbell row, 10 reps, 40 kg" },
+        { "purpose": "work", "goal": { "type": "time", "targetDuration": 60, "unit": "seconds" }, "strengthSet": { "exercise": "Barbell row", "reps": 10, "load": { "value": 40, "unit": "kilograms" } } },
         { "purpose": "recovery", "goal": { "type": "time", "targetDuration": 90, "unit": "seconds" }, "displayName": "Rest" }
       ]
     },
     {
       "iterations": 3,
       "steps": [
-        { "purpose": "work", "goal": { "type": "time", "targetDuration": 60, "unit": "seconds" }, "displayName": "Overhead press, 8 reps, 25 kg" },
+        { "purpose": "work", "goal": { "type": "time", "targetDuration": 60, "unit": "seconds" }, "strengthSet": { "exercise": "Overhead press", "reps": 8, "load": { "value": 25, "unit": "kilograms" } } },
         { "purpose": "recovery", "goal": { "type": "time", "targetDuration": 90, "unit": "seconds" }, "displayName": "Rest" }
       ]
     }
