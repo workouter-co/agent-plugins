@@ -1,19 +1,19 @@
 ---
 name: build-workout
-description: Build a structured workout and send it to the user's Apple Watch with the Workouter MCP tools. Always use this skill before calling create_workout. Use when the user wants to create, plan, or send a run, ride, swim, walk, hike, row, elliptical, strength, HIIT, EMOM, circuit, interval, or guided yoga workout to their watch, or asks for "a workout" they can follow on their wrist. It works from text only, so for a photo or screenshot of a workout, ask the user to type or paste it.
+description: Build structured workouts with Workouter MCP when the user wants to save or send a run, ride, swim, walk, hike, row, elliptical, strength, HIIT, EMOM, circuit, interval, or guided yoga session. Use this skill to choose workout steps, confirm the intended save or delivery, and report what happened.
 ---
 
 # Build a Workouter workout
 
 The Workouter MCP server (`workouter`) builds structured workouts (intervals,
 tempo runs, EMOMs, circuits, HIIT, swim sets, strength sessions and guided
-yoga flows) and sends
-them to the user's Apple Watch, where they run in Apple's Workout app.
-Garmin delivery is coming soon: if the user asks for Garmin, say so, and
-don't offer another device.
+yoga flows) that the user can save or send to a supported device. Apple Watch
+workouts run in Apple's Workout app. Garmin delivery requires an eligible
+account and an enabled linked installation.
 
-Workouts come from text the user types or pastes. Don't build one from an
-image; ask for the text instead.
+Build from the text the user types or pastes. If the user supplies only a
+photo or screenshot, ask them for the workout in text. Pass only structured
+workout fields to MCP.
 
 The workout shape is `create_workout`'s `inputSchema`. It is the source of
 truth, so read it for field names and enums. This skill covers what the
@@ -28,21 +28,23 @@ account. Wait until the tools are available before continuing.
 
 ## 1. Check before building
 
-Call `get_delivery_status`, `get_quota` and `list_devices` first (they are
-independent, so call them together):
+Confirm whether the user wants to save the workout, schedule it in a plan,
+or send it now. Use `get_quota` to check the weekly allowance,
+`get_delivery_status` for Apple Watch setup, and `list_devices` when the
+destination matters. A registration leaves current connectivity and receipt
+unknown.
 
-- If either returns `subscription_required`, stop. Every Workouter tool call
-  requires Pro. Relay the message and `upgrade_url`, then stop and wait for
-  the user. Don't retry.
-- If `remaining` is 0, no new workout can be sent to the watch until
-  `resets_at`. Say so and stop, unless the workout is for a training plan,
-  where it is saved with `save_only: true` and sent ahead of its date.
-- If `can_auto_push` is false, tell the user up front that they'll get a
-  link to open on their phone instead of an automatic push to the watch.
-- If `list_devices` shows more than one device and none has `is_preferred`
-  set, ask the user which one should receive workouts, naming each by its
-  name. Save their answer with `set_preferred_device`, using that device's
-  `device_id`, and don't create the workout until a preferred device is set.
+- Every Workouter tool call requires Pro access. If a tool returns
+  `subscription_required`, relay its message and include `upgrade_url` only
+  if the response supplies it. Wait for the user before trying again.
+- Saving uses no weekly slot. The first Watch file release uses a slot. If
+  `remaining` is 0, explain the limit and `resets_at` before attempting a
+  new Apple Watch delivery. Offer to save for later with `save_only: true`.
+- If Apple Watch setup is missing, explain that the iPhone app handles the
+  handoff. Use a link when the server supplies one.
+- Ask which watch to use when the destination is ambiguous. Use the
+  user's choice for this workout. Call `set_preferred_device` only if the
+  user asks to change their saved preference.
 
 ## 2. Never make up missing details
 
@@ -55,8 +57,10 @@ Ask the user instead of guessing when any of these are missing:
 - **Pool units.** For swims, use exactly the meters or yards the user gave,
   and never convert. Ask if they didn't say.
 
-When recovery isn't mentioned, time intervals get equal recovery time and
-distance intervals get half-distance recovery. Tell the user you did this.
+Run repeated cardio efforts back to back when the user gives no recovery.
+Ask for a time or distance when they request recovery without specifying its
+length, or when their total session length needs more detail. Preserve any
+explicit recovery and use the swim and gym rules below for those formats.
 
 Some requests are precise but can't be done. Say so, and suggest an
 alternative:
@@ -182,18 +186,31 @@ workouts.
 
 ## 4. Confirm, create, report
 
-Always show the user a short outline first (blocks, reps, goals, zones) and
-wait for their yes before calling `create_workout`, even if the request
-already says "send it". Creating it sends the workout to their watch, which
-uses one of the weekly slots, and nothing here can delete it. Skip the outline
-only for a workout the user has already approved in this conversation, such
-as a batch agreed in a training plan. Then call `create_workout` with the workout object as the arguments. Don't wrap it in
-another object. Worked examples (a steady run, intervals, a pace target, gym
-sets, a pool swim) are in [references/examples.md](references/examples.md).
+Show a short outline and confirm whether to save or send before calling
+`create_workout`. A previously approved batch covers its agreed workouts
+and actions. Pass the workout fields directly as tool arguments. Add
+`save_only: true` when saving for later, preparing a plan, or saving before
+an explicit device send. Worked examples are in
+[references/examples.md](references/examples.md).
 
-Report the result based on `delivery`. Also name the account the workout
-was saved to (`saved_to_account`), so the user can spot a sign-in that
-differs from the account on their phone.
+To send to a chosen Garmin watch, save first, then call
+`send_workout_to_garmin` with the saved `workout_id` and the selected
+owned `watch_id` from `list_devices`. If the tool requires compatibility
+adjustments, explain them and get approval before setting
+`accept_adjustments: true`. If the requested route is unavailable, keep
+the saved workout and explain the limitation. Get the user's approval
+before switching destinations.
+
+If the user wants Apple Watch and automatic routing could target another
+device, save first and guide them to the saved workout in the iPhone app.
+With their approval and the required scope, `email_workout_link` can send
+an iPhone handoff for that same workout.
+
+Report the result based on `delivery`. When the user explicitly asks
+which Workouter account is connected, use `whoami` with
+`include_email: true` if the tool is available. They can compare the
+returned email with the Workouter sign-in on their phone. If the tool
+is unavailable, direct them to their account settings to check.
 
 - `pushed`: delivery was requested; Watch receipt is unconfirmed. If it is missing, inspect `get_workout_delivery_status` with the same `workout_id` and offer the returned `handoff_url` or QR. It reports each registered iPhone separately, so report them separately too. Missing or stale observations are unknown. Do not create a duplicate to retry delivery.
 - `handoff`: give the user `handoff_url` to open in Workouter on their iPhone.
@@ -203,19 +220,21 @@ differs from the account on their phone.
   conversation, explain that automatic delivery requires a signed-in Workouter
   iPhone app and a paired Apple Watch. Skip the note if the user says they
   already have the app.
-- `not_delivered`: it was saved but the file couldn't be built. Say so
-  plainly.
-- Anything else, or a result saying a device must be chosen: the workout is
-  saved but hasn't been delivered. Say so, ask the user to choose their
-  preferred device as in step 1, and don't create the workout again.
+- `saved_only`: the workout was saved. Delivery was not requested.
+- `not_delivered`: the workout was saved but the file couldn't be built.
+- `garmin`: report the actual `garmin.kind`. Queue and download observations
+  leave native import unconfirmed. If the result asks for a device selection,
+  use the same saved workout and the watch the user chooses.
+- `unconfirmed` or unfamiliar result: report what the response establishes.
+  Check `get_workout_delivery_status` using the saved ID before assuming
+  failure or trying another delivery.
 
-Mention the remaining `quota` when it is available.
-
-Once a workout is saved, never call `create_workout` again to retry
-delivery. Each call saves another copy and sends it, using another slot. Any error that carries
-a `workout_id` (such as `workout_saved`, or any error with
-`retry_safe: false`) refers to an existing workout: inspect it with
-`get_workout` and `get_workout_delivery_status` instead.
+Mention the remaining `quota` when it is available. A returned `workout_id`,
+including in a `workout_saved` error, identifies the saved workout. An
+error with `retry_safe: false` means a create retry is unsafe. If the
+response was lost before an ID came back, use `list_workouts` and
+`get_workout` to compare recent saves before considering another create.
+Use the same ID for handoff or status checks once the save is found.
 
 ## Errors
 
@@ -226,7 +245,7 @@ a `workout_id` (such as `workout_saved`, or any error with
   user the reason and suggest an alternative, using `get_workout_options` to
   find what that activity accepts.
 - `workout_limit_exceeded`: the weekly limit was reached. Stop.
-- `subscription_required`: relay the returned entitlement message. Stop.
+- `subscription_required`: follow the entitlement guidance in step 1.
 - `insufficient_scope`: explain which permission the request needs and ask
   the user to reconnect Workouter with that permission.
 - A 401 or other auth error: ask the user to sign back in to Workouter.
