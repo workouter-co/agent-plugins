@@ -206,9 +206,11 @@ device, save first and guide them to the saved workout in the iPhone app.
 With their approval and the required scope, `email_workout_link` can send
 an iPhone handoff for that same workout.
 
-Report the result based on `delivery`. Also name the account the workout
-was saved to (`saved_to_account`), so the user can spot a sign-in that
-differs from the account on their phone.
+Report the result based on `delivery`. When the user explicitly asks
+which Workouter account is connected, use `whoami` with
+`include_email: true` if the tool is available. They can compare the
+returned email with the Workouter sign-in on their phone. If the tool
+is unavailable, direct them to their account settings to check.
 
 - `pushed`: delivery was requested; Watch receipt is unconfirmed. If it is missing, inspect `get_workout_delivery_status` with the same `workout_id` and offer the returned `handoff_url` or QR. It reports each registered iPhone separately, so report them separately too. Missing or stale observations are unknown. Do not create a duplicate to retry delivery.
 - `handoff`: give the user `handoff_url` to open in Workouter on their iPhone.

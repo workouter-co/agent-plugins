@@ -74,8 +74,9 @@ are missing, run `hermes mcp test workouter`.
   (account, connected client and tool name) and records workout creation and
   link emails, as its privacy policy describes.
 - **Reads:** your saved workouts, training plans, weekly allowance,
-  subscription tier, registered watches and delivery status. A created
-  workout's response includes your account's email address.
+  subscription tier, registered watches and delivery status. When you
+  ask which Workouter account is connected, the read-only `whoami` tool
+  can return its email with `include_email: true`.
 - **Changes:** save a workout for later or request delivery. Saving uses no
   weekly allowance. A workout counts at its first Watch file release.
   Workouter can report iPhone observations. Check the Watch for the workout
