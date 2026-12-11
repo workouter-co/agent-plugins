@@ -11,9 +11,9 @@ yoga flows) that the user can save or send to a supported device. Apple Watch
 workouts run in Apple's Workout app. Garmin delivery requires an eligible
 account and an enabled linked installation.
 
-Pass structured workout fields to MCP. If an image-capable assistant can read
-a workout photo, confirm unclear details with the user before building the
-arguments. Otherwise ask for the text or point them to Workouter's photo import.
+Build from the text the user types or pastes. If the user supplies only a
+photo or screenshot, ask them for the workout in text. Pass only structured
+workout fields to MCP.
 
 The workout shape is `create_workout`'s `inputSchema`. It is the source of
 truth, so read it for field names and enums. This skill covers what the
