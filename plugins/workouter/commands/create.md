@@ -1,5 +1,5 @@
 ---
-description: Build a workout from a plain-English description and send it to your Apple Watch
+description: Build a workout from a plain-English description and save it or request delivery
 argument-hint: <workout description, e.g. "6x800m hard with 400m easy, 10 min warmup">
 ---
 

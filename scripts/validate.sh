@@ -43,10 +43,13 @@ for f in README.md LICENSE .claude-plugin/icon.png; do
   check "plugin folder has $f" test -f "$PLUGIN/$f"
 done
 
-no_garmin_claims() {
-  ! grep -rn -i garmin "$PLUGIN/skills" "$PLUGIN/commands" | grep -v -i "coming soon"
-}
-check "Garmin only mentioned as coming soon" no_garmin_claims
+check "Garmin skill documents eligibility and unconfirmed import" python3 - "$PLUGIN/skills/build-workout/SKILL.md" <<'PYTEST'
+import pathlib, sys
+
+skill = " ".join(pathlib.Path(sys.argv[1]).read_text().split())
+assert "Garmin delivery requires an eligible account and an enabled linked installation." in skill
+assert "Queue and download observations leave native import unconfirmed." in skill
+PYTEST
 
 # Hermes portable package: configuration only, one remote server, gated.
 HERMES=plugins/hermes

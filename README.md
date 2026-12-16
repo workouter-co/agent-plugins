@@ -1,16 +1,17 @@
 # Workouter plugin for Claude Code
 
-Build structured workouts and training plans with Claude and send them
-straight to your Apple Watch through [Workouter](https://workouter.co):
-intervals, tempo runs, EMOMs, circuits, swim sets and strength sessions.
+Build and save structured workouts and training plans with Claude through
+[Workouter](https://workouter.co), then request delivery to your Apple Watch.
+Build intervals, tempo runs, EMOMs, circuits, swim sets and strength sessions.
 
 ## Requirements
 
-- A Workouter **Pro** account. The MCP tools require Pro, and eligible accounts get a
-  one-month free Pro trial when they connect.
-- The [Workouter iOS app](https://apps.apple.com/app/id6827345520) with an Apple Watch paired, for automatic delivery.
-  If you don't have one, Workouter gives you a link to open on your iPhone.
-- Garmin delivery is coming soon.
+- A Workouter account to connect. MCP tool calls require **Pro** access.
+  Eligible accounts can start a free trial when Workouter offers it.
+- The [Workouter iOS app](https://apps.apple.com/app/id6827345520) with an
+  Apple Watch paired for automatic delivery requests. Use the iPhone handoff
+  link when Workouter supplies one. Check the Watch for the workout itself.
+- Garmin delivery requires an eligible account and an enabled linked installation.
 
 ## Install
 
@@ -68,11 +69,11 @@ Both are configuration only and point at the same hosted MCP server.
 
 | | |
 |---|---|
-| `/workouter:create <description>` | Build a workout from a description and deliver it |
+| `/workouter:create <description>` | Build and save a workout, or request delivery |
 | `/workouter:list [limit]` | Your recent workouts |
 | `/workouter:status` | Plan, remaining weekly quota, and whether an Apple Watch is registered |
 | `build-workout` skill | Used automatically when you ask Claude for a workout. It asks when details are missing, handles swim send-offs vs fixed rest, and maps EMOM, AMRAP, and circuits onto WorkoutKit |
-| `training-plan` skill | Builds a multi-week plan from a goal, such as a 10k in 8 weeks, and saves its workouts to Workouter |
+| `training-plan` skill | Builds a multi-week plan from a goal, such as a 10k in 8 weeks, and can schedule its saved workouts in Workouter |
 
 Examples:
 
