@@ -105,7 +105,26 @@ Field rules that are easy to get wrong:
 - Only use `warmup` for an explicitly requested or clearly preparatory
   segment. Don't move the main effort there just because it's easy.
 
-### Intensity: heart-rate zone alerts
+### Intensity: alerts
+
+A target the user states in the request always wins. When a run or ride asks
+for an effort without numbers ("tempo run", "easy ride"), call
+`get_training_profile` before choosing the alert, and use a saved value that
+fits:
+
+- **Run paces**: `easy_pace_seconds_per_km`, `tempo_pace_seconds_per_km`,
+  `threshold_pace_seconds_per_km`, or `interval_pace_seconds_per_km`. Each is
+  seconds per kilometer, read from its `value`. Build a `speedRange` alert
+  with `unitSpeed: "metersPerSecond"`, `lowerBound` = 1000 / the slower pace
+  and `upperBound` = 1000 / the faster pace. A margin of 10 seconds per
+  kilometer around the saved pace is enough.
+- **Heart-rate zones**: if the user saved explicit zone bounds, use a
+  `heartRateRange` alert with those bounds.
+- **Cycling power**: `cycling_ftp_watts` is the reference for power targets.
+
+Say in the outline which saved value you used. If the tool is unavailable,
+the permission to read the profile is missing, or nothing saved fits, use the
+zone table below and carry on. A missing profile never blocks a workout.
 
 | Zone | User words |
 |---|---|
@@ -115,8 +134,8 @@ Field rules that are easy to get wrong:
 | 4 | hard, threshold |
 | 5 | very hard, max, all-out, sprint, VO2 max |
 
-Use a zone alert for effort words. When the user gives numbers, use the
-matching alert instead:
+Without a saved value, use a zone alert for effort words. When the user gives
+numbers, use the matching alert instead:
 
 - Heart rate in bpm ("keep it 140-150"): `heartRateRange`. Works for every
   activity.
