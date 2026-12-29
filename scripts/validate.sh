@@ -47,7 +47,7 @@ check "Garmin skill documents eligibility and unconfirmed import" python3 - "$PL
 import pathlib, sys
 
 skill = " ".join(pathlib.Path(sys.argv[1]).read_text().split())
-assert "Garmin delivery requires an eligible account and an enabled linked installation." in skill
+assert "A Garmin watch needs the Workouter watch app from the Connect IQ Store, linked to your account." in skill
 assert "Queue and download observations leave native import unconfirmed." in skill
 PYTEST
 
@@ -65,16 +65,14 @@ assert mcp["$schema"] == "https://agent-plugins.org/schemas/1.0.0/mcp.schema.jso
 assert mcp["mcpServers"] == {"workouter": {"type": "streamable-http", "url": "https://workouter.co/api/mcp"}}
 assert plugin["extensions"]["com.nousresearch.hermes"]["servers"] == {"workouter": {"trust": "untrusted"}}
 PY
-# Every sentence that names Garmin must be one of the approved wordings.
-check "Hermes package mentions Garmin only as coming soon" python3 - "$HERMES" <<'PY'
+# Garmin is available, so no text may call it coming soon or restricted.
+check "Hermes package never calls Garmin coming soon" python3 - "$HERMES" <<'PY'
 import json, os, re, sys
 root = sys.argv[1]
 texts = [open(os.path.join(root, "README.md")).read(),
          json.load(open(os.path.join(root, "plugin.json")))["description"]]
-allowed = {"Garmin delivery is coming soon.", "Garmin coming soon."}
 for text in texts:
-    for sentence in re.findall(r"[^.:]*garmin[^.]*\.", " ".join(text.split()), re.I):
-        assert sentence.strip() in allowed, sentence
+    assert not re.search(r"coming soon|requires an eligible account", text, re.I), text
 PY
 
 # Codex portable package: configuration only, one remote OAuth server.
@@ -96,16 +94,14 @@ interface = plugin["extensions"]["com.openai"]["interface"]
 for key in ("composerIcon", "logo", "logoDark"):
     assert os.path.isfile(os.path.join(root, interface[key])), key
 PY
-check "Codex package mentions Garmin only as coming soon" python3 - "$CODEX" <<'PY'
+check "Codex package never calls Garmin coming soon" python3 - "$CODEX" <<'PY'
 import json, os, re, sys
 root = sys.argv[1]
 plugin = json.load(open(os.path.join(root, "plugin.json")))
 texts = [open(os.path.join(root, "README.md")).read(), plugin["description"],
          plugin["extensions"]["com.openai"]["interface"]["longDescription"]]
-allowed = {"Garmin delivery is coming soon.", "Garmin coming soon.", "Garmin support is coming soon."}
 for text in texts:
-    for sentence in re.findall(r"[^.:]*garmin[^.]*\.", " ".join(text.split()), re.I):
-        assert sentence.strip() in allowed, sentence
+    assert not re.search(r"coming soon|requires an eligible account", text, re.I), text
 PY
 
 # This repository is public. The pattern's brackets keep this line from matching itself.

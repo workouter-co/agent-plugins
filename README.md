@@ -11,7 +11,7 @@ Build intervals, tempo runs, EMOMs, circuits, swim sets and strength sessions.
 - The [Workouter iOS app](https://apps.apple.com/app/id6827345520) with an
   Apple Watch paired for automatic delivery requests. Use the iPhone handoff
   link when Workouter supplies one. Check the Watch for the workout itself.
-- Garmin delivery requires an eligible account and an enabled linked installation.
+- A Garmin watch needs the Workouter watch app from the Connect IQ Store, linked to your account.
 
 ## Install
 

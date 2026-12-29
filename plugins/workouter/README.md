@@ -20,7 +20,7 @@ Worked examples live in `skills/build-workout/references/`.
 
 - A Workouter account to connect. MCP tool calls require Pro access. Eligible accounts can start a free trial when Workouter offers it.
 - The signed-in Workouter iPhone app with a paired Apple Watch for automatic delivery requests. Use the iPhone handoff link or QR code when supplied.
-- Garmin delivery requires an eligible account and an enabled linked installation.
+- A Garmin watch needs the Workouter watch app from the Connect IQ Store, linked to your account.
 
 ## Supported surfaces
 

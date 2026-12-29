@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "workouter",
-  "version": "1.0.1",
-  "description": "Build structured workouts and training plans with your agent and send them to Apple Watch: intervals, tempo runs, EMOMs, circuits, swim sets and strength. Garmin coming soon.",
+  "version": "1.0.2",
+  "description": "Build structured workouts and training plans with your agent and send workouts to Apple Watch or Garmin: intervals, tempo runs, EMOMs, circuits, swim sets and strength.",
   "author": {
     "name": "Workouter LLC",
     "email": "developers@workouter.co",

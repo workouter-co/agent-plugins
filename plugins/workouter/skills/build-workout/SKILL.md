@@ -8,8 +8,8 @@ description: Build structured workouts with Workouter MCP when the user wants to
 The Workouter MCP server (`workouter`) builds structured workouts (intervals,
 tempo runs, EMOMs, circuits, HIIT, swim sets, strength sessions and guided
 yoga flows) that the user can save or send to a supported device. Apple Watch
-workouts run in Apple's Workout app. Garmin delivery requires an eligible
-account and an enabled linked installation.
+workouts run in Apple's Workout app. A Garmin watch needs the Workouter watch app from the Connect IQ Store,
+linked to your account.
 
 Build from the text the user types or pastes. If the user supplies only a
 photo or screenshot, ask them for the workout in text. Pass only structured
