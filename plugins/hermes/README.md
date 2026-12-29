@@ -10,7 +10,7 @@ circuits, Hyrox sessions and strength work, and can lay out a multi-week plan
 whose workouts are scheduled for their dates.
 
 Workouts run in Apple's Workout app on the watch.
-Garmin delivery is coming soon.
+A Garmin watch needs the Workouter watch app from the Connect IQ Store, linked to your account.
 
 This package is configuration only: one remote MCP server entry. It ships no
 code, no dependencies, no credentials and no background jobs.
