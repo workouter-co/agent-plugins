@@ -9,7 +9,8 @@ The Workouter MCP server (`workouter`) builds structured workouts (intervals,
 tempo runs, EMOMs, circuits, HIIT, swim sets, strength sessions and guided
 yoga flows) that the user can save or send to a supported device. Apple Watch
 workouts run in Apple's Workout app. A Garmin watch needs the Workouter watch app from the Connect IQ Store,
-linked to your account.
+linked to your account. To link it, the user opens Workouter on the watch,
+presses START, and approves from the Garmin Connect notification on the phone.
 
 Build from the text the user types or pastes. If the user supplies only a
 photo or screenshot, ask them for the workout in text. Pass only structured
@@ -42,6 +43,8 @@ unknown.
   new Apple Watch delivery. Offer to save for later with `save_only: true`.
 - If Apple Watch setup is missing, explain that the iPhone app handles the
   handoff. Use a link when the server supplies one.
+- If `create_workout` returns `watch_unknown`, nothing was saved. Ask which
+  watch the user has, save it with `add_watch`, then send the workout again.
 - Ask which watch to use when the destination is ambiguous. Use the
   user's choice for this workout. Call `set_preferred_device` only if the
   user asks to change their saved preference.
@@ -180,13 +183,13 @@ workouts.
   the full round written out in `displayName`. Don't repeat it as rounds.
 - **Straight sets and supersets** ("5x5 back squat @ 185lb"): a block whose
   `iterations` is the set count (the round count for a superset), with one
-  `work` step per exercise and a 60 s placeholder time goal. Each work step
+  `work` step per exercise and an `open` goal. Each work step
   carries a `strengthSet`: `exercise` as the user named it (singular,
   sentence case, "Back squat"), `reps` as the reps in one set, and `load`
   (`value` and `unit`, kilograms or pounds) only when the user wrote a
   weight. Leave `displayName` off: Workouter writes the step's name from the
-  set. Add recovery steps only where the user wrote rest. Tell the user the
-  timer is a placeholder.
+  set. Add recovery steps only where the user wrote rest. Tell the user a set
+  has no timer: they press next on the watch when it is done.
 - **Rep ranges** ("3 x 6-8"): `reps` is one number, so ask which number the
   user wants instead of guessing. A rep ladder (10, 8, 6) is not a range.
 - **Exercise names**: `search_exercises` looks an exercise name up in an
@@ -244,6 +247,8 @@ is unavailable, direct them to their account settings to check.
 - `garmin`: report the actual `garmin.kind`. Queue and download observations
   leave native import unconfirmed. If the result asks for a device selection,
   use the same saved workout and the watch the user chooses.
+- `garmin_setup`: the workout was saved, but the Garmin is not linked yet. Give
+  the user the setup steps from the result in order.
 - `unconfirmed` or unfamiliar result: report what the response establishes.
   Check `get_workout_delivery_status` using the saved ID before assuming
   failure or trying another delivery.

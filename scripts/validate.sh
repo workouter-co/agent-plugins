@@ -51,6 +51,13 @@ assert "A Garmin watch needs the Workouter watch app from the Connect IQ Store, 
 assert "Queue and download observations leave native import unconfirmed." in skill
 PYTEST
 
+# The directory refuses a text change in a plugin that has code blocks, so the
+# examples are written as field lists.
+no_code_blocks() {
+  ! grep -rnE '^[[:space:]]*(```|~~~)' "$PLUGIN" --include='*.md'
+}
+check "plugin files have no code blocks" no_code_blocks
+
 # Hermes portable package: configuration only, one remote server, gated.
 HERMES=plugins/hermes
 check "Hermes package is configuration only, one untrusted production server" python3 - "$HERMES" <<'PY'
